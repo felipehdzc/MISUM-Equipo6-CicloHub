@@ -126,6 +126,10 @@ La aplicación parte de una estructura MVC en el primer cuatrimestre y evolucion
 
 ## Puesta en marcha
 
+Versión de Node:
+Instalar NVM (Node Version Manager): `nvm install`
+Ejecutar `nvm use` en la raíz del repositorio.
+
 Los comandos usan los scripts que genera NestJS por defecto. **PENDIENTE:** comprobar que coinciden con el `package.json` e indicar la versión de Node.js y cómo arrancar las bases de datos.
 
 ```bash
@@ -179,13 +183,13 @@ docs: actualizar el README
 
 ## Equipo
 
-| Nombre                      | GitHub    |
-| --------------------------- | --------- |
-| Sergio Antón López          | `usuario` |
-| Javier García Cutillas      | `usuario` |
-| Javier Verdú Valera         | `usuario` |
-| Felipe Hernández Cánovas    | `usuario` |
-| Blanca María Lorca Córcoles | `usuario` |
+| Nombre                      | GitHub |
+|-----------------------------|--------|
+| Sergio Antón López          | [@SergioAntonLopezumu](https://github.com/SergioAntonLopezumu) |
+| Javier García Cutillas      | [@jgarciacutillas](https://github.com/jgarciacutillas) |
+| Javier Verdú Valera         | [@javierverduvalera](https://github.com/javierverduvalera) |
+| Felipe Hernández Cánovas    | [@felipehdzc](https://github.com/felipehdzc) |
+| Blanca María Lorca Córcoles | [@Shiroless](https://github.com/Shiroless) |
 
 - **Tutor o tutora:** Francisco Javier Bermúdez Ruiz
 - [**Tablero de Jira**](https://gapjgarciacutillas.atlassian.net/jira/software/projects/E6/boards/35/backlog)
