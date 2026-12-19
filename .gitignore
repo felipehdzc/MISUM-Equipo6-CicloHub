@@ -1,0 +1,29 @@
+# Variables de entorno
+.env
+.env.*
+!.env.example
+
+# Dependencias
+node_modules/
+
+# Compilación
+dist/
+build/
+
+# Cobertura e informes de pruebas
+coverage/
+reports/
+
+# SonarQube
+.scannerwork/
+.sonar/
+
+# Despliegue
+deploy/inventory.ini
+
+# Logs
+*.log
+
+# Sistema operativo
+.DS_Store
+Thumbs.db

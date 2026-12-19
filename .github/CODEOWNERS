@@ -1,0 +1,17 @@
+# Responsables generales del repositorio
+* @felipehdzc @jgarciacutillas @SergioAntonLopezumu
+
+# Desarrollo Full Stack - Backend
+/ciclohub-equipo6/backend/ @felipehdzc @jgarciacutillas @SergioAntonLopezumu @javierverduvalera @Shiroless
+
+# Desarrollo Full Stack - Frontend
+/ciclohub-equipo6/frontend/ @felipehdzc @jgarciacutillas @SergioAntonLopezumu @javierverduvalera @Shiroless
+
+# Documentación general
+/README.md @felipehdzc @jgarciacutillas @SergioAntonLopezumu @javierverduvalera @Shiroless
+
+# Documentación de Desarrollo Full Stack
+/docs/dfs/ @felipehdzc @jgarciacutillas @SergioAntonLopezumu @javierverduvalera @Shiroless
+
+# Configuración de calidad de código
+/ciclohub-equipo6/*/eslint.config.mjs @felipehdzc @jgarciacutillas @SergioAntonLopezumu
