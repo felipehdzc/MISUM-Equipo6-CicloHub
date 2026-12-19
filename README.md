@@ -124,30 +124,63 @@ La aplicación parte de una estructura MVC en el primer cuatrimestre y evolucion
 | Autenticación y acceso | OAuth2 y JWT                                                                                             |
 | Datos                  | Al menos dos tipos de base de datos, por ejemplo relacional y NoSQL. **PENDIENTE:** indicar las elegidas |
 
+
 ## Puesta en marcha
 
-Versión de Node:
-Instalar NVM (Node Version Manager): `nvm install`
-Ejecutar `nvm use` en la raíz del repositorio.
+### Requisitos previos
 
-Los comandos usan los scripts que genera NestJS por defecto. **PENDIENTE:** comprobar que coinciden con el `package.json` e indicar la versión de Node.js y cómo arrancar las bases de datos.
+- Git.
+- Node.js 24.24.0.
+- npm.
+- [NVM](https://github.com/nvm-sh/nvm) (recomendado).
+
+### Clonar el repositorio
 
 ```bash
-git clone <URL_DEL_REPOSITORIO>
-cd <CARPETA_DEL_PROYECTO>
-npm install
-cp .env.example .env
+git clone https://github.com/felipehdzc/MISUM-Equipo6-CicloHub.git
+cd MISUM-Equipo6-CicloHub
+```
+
+### Configurar la versión de Node.js
+
+Si se dispone de NVM, ejecutar desde la raíz del repositorio:
+
+```bash
+nvm install
+nvm use
+```
+
+La versión de Node.js se encuentra definida en el archivo `.nvmrc`.
+
+### Backend
+
+Desde la raíz del repositorio:
+
+```bash
+cd ciclohub-equipo6/backend
+npm ci
 npm run start:dev
 ```
 
-Completa `.env` con tus valores antes de arrancar y no lo subas al repositorio. Salvo que se configure otro puerto, la aplicación queda en `http://localhost:3000`.
+Disponible en http://localhost:3000.
 
-Para producción:
+### Frontend
+
+Desde otra terminal situada en la raíz del repositorio:
 
 ```bash
-npm run build
-npm run start:prod
+cd ciclohub-equipo6/frontend
+npm ci
+PORT=3001 npm run start:dev
 ```
+
+Disponible en http://localhost:3001.
+
+Los comandos anteriores están orientados a Linux y WSL.
+
+Para consultar las normas de colaboración y el flujo de
+desarrollo, véase [CONTRIBUTING.md](CONTRIBUTING.md).
+
 
 ## Calidad y pruebas
 
