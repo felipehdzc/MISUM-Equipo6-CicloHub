@@ -1,0 +1,6 @@
+# Normalización automática de archivos de texto
+* text=auto eol=lf
+
+# Scripts de Windows
+*.bat text eol=crlf
+*.cmd text eol=crlf
