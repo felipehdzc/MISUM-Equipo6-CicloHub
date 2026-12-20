@@ -1,2 +1,1 @@
-var precio = 10;
-console.log(precio);
+export const precio = 10;
