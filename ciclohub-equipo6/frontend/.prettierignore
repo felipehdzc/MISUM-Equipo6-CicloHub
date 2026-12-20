@@ -1,0 +1,42 @@
+# Dependencias
+node_modules/
+
+# Compilación
+dist/
+build/
+*.tsbuildinfo
+
+# Cobertura e informes de pruebas
+coverage/
+reports/
+.nyc_output/
+
+# SonarQube
+.scannerwork/
+.sonar/
+
+# Pruebas de mutación (Stryker)
+.stryker-tmp/
+
+# Dependencias bloqueadas
+package-lock.json
+
+# Variables de entorno
+.env
+.env.*
+
+# Archivos de registro
+*.log
+
+# Código generado automáticamente
+**/*.generated.ts
+
+# Recursos externos
+public/vendor/
+**/*.min.js
+**/*.min.css
+
+# Cypress
+cypress/screenshots/
+cypress/videos/
+cypress/downloads/
