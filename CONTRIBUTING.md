@@ -72,15 +72,15 @@ El proyecto sigue GitHub Flow.
 
 ### Nomenclatura de ramas
 
-| Prefijo | Finalidad |
-|---|---|
-| feat/ | Nueva funcionalidad |
-| fix/ | Corrección de errores |
-| chore/ | Configuración y mantenimiento |
-| refactor/ | Refactorización |
-| docs/ | Documentación |
-| test/ | Pruebas |
-| ci/ | Integración y despliegue continuo |
+| Prefijo   | Finalidad                         |
+| --------- | --------------------------------- |
+| feat/     | Nueva funcionalidad               |
+| fix/      | Corrección de errores             |
+| chore/    | Configuración y mantenimiento     |
+| refactor/ | Refactorización                   |
+| docs/     | Documentación                     |
+| test/     | Pruebas                           |
+| ci/       | Integración y despliegue continuo |
 
 Ejemplos:
 
@@ -131,21 +131,44 @@ git switch -c feat/E6-1-registro-usuario
 
 ### 6.3. Implementar y comprobar los cambios
 
-Ejecutar las comprobaciones correspondientes desde el
-directorio de cada aplicación modificada.
+Ejecutar las siguientes comprobaciones desde el directorio de
+cada aplicación modificada:
 
 ```bash
 npm run lint
-npm test
-npm run test:e2e
+npm run format:check
 npm run build
+npm run test:cov
+npm run test:e2e
 ```
 
-Para obtener la cobertura de las pruebas:
+Para corregir automáticamente los problemas de formato y las
+infracciones de ESLint que admitan corrección automática:
 
 ```bash
-npm run test:cov
+npm run lint:fix
+npm run format
 ```
+
+Se recomienda revisar los cambios realizados por estas herramientas
+antes de registrarlos en Git.
+
+#### Análisis local con SonarQube
+
+Los desarrolladores que dispongan del entorno local de SonarQube
+pueden ejecutar:
+
+```bash
+npm run sonar
+```
+
+Este comando ejecuta las pruebas unitarias, genera el informe
+de cobertura y realiza el análisis estático de la aplicación.
+
+Consultar la [guía de configuración de SonarQube](infra/sonarqube/README.md).
+
+El análisis local de SonarQube es actualmente una comprobación
+recomendada durante el desarrollo.
 
 ### 6.4. Registrar los cambios
 
@@ -186,6 +209,27 @@ Los propietarios del código se definen en `.github/CODEOWNERS`.
 Se utilizará exclusivamente Squash and Merge para integrar
 los cambios en `main`, utilizando el título de la Pull Request
 como mensaje del commit resultante.
+
+### 7.1. Comprobaciones automáticas
+
+Las Pull Requests dirigidas a `main` ejecutan automáticamente
+el workflow de integración continua.
+
+Para poder integrar los cambios deben superarse las siguientes
+comprobaciones obligatorias:
+
+- Quality (backend).
+- Quality (frontend).
+
+Si alguna comprobación falla, el autor deberá consultar los
+registros de GitHub Actions, corregir el problema y publicar
+los cambios en la misma rama.
+
+La actualización de la Pull Request iniciará una nueva ejecución
+del workflow.
+
+Los criterios adicionales de cobertura y calidad se incorporarán
+una vez acordados por el equipo.
 
 ## 8. Seguridad y gestión de configuración
 
