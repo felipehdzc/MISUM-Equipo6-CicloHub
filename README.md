@@ -124,7 +124,6 @@ La aplicación parte de una estructura MVC en el primer cuatrimestre y evolucion
 | Autenticación y acceso | OAuth2 y JWT                                                                                             |
 | Datos                  | Al menos dos tipos de base de datos, por ejemplo relacional y NoSQL. **PENDIENTE:** indicar las elegidas |
 
-
 ## Puesta en marcha
 
 ### Requisitos previos
@@ -181,28 +180,91 @@ Los comandos anteriores están orientados a Linux y WSL.
 Para consultar las normas de colaboración y el flujo de
 desarrollo, véase [CONTRIBUTING.md](CONTRIBUTING.md).
 
-
 ## Calidad y pruebas
 
-```bash
-npm run lint       # estilo de código
-npm run test       # pruebas unitarias
-npm run test:cov   # cobertura
-npm run test:e2e   # pruebas de endpoints
-```
+CicloHub incorpora herramientas de análisis estático, formateo,
+pruebas automatizadas e integración continua para facilitar el
+mantenimiento y la calidad del código.
 
-| Tipo                | Herramienta                                          |
-| ------------------- | ---------------------------------------------------- |
-| Estilo de código    | ESLint con la guía de Airbnb                         |
-| Calidad y cobertura | SonarQube                                            |
-| Unitarias           | Jest                                                 |
-| Mutación            | Stryker                                              |
-| Frontend            | jest-dom                                             |
-| Endpoints           | supertest y ficheros `.rest` en la carpeta `request` |
-| Extremo a extremo   | Cypress                                              |
-| Rendimiento         | JMeter                                               |
+### Comprobaciones locales
 
-El plan incluye además pruebas metamórficas y de regresión. Las pruebas usan una base de datos propia, configurada con variables de entorno, y nunca la de producción.
+Los siguientes comandos deben ejecutarse desde el directorio
+del backend o del frontend.
+
+| Comando                | Descripción                                       |
+| ---------------------- | ------------------------------------------------- |
+| `npm run lint`         | Análisis estático mediante ESLint                 |
+| `npm run lint:fix`     | Corrección automática de infracciones compatibles |
+| `npm run format`       | Formateo del código mediante Prettier             |
+| `npm run format:check` | Comprobación del formato                          |
+| `npm run build`        | Compilación de la aplicación                      |
+| `npm test`             | Ejecución de pruebas unitarias                    |
+| `npm run test:cov`     | Pruebas unitarias con cobertura                   |
+| `npm run test:e2e`     | Pruebas de extremo a extremo con Jest y Supertest |
+| `npm run sonar`        | Análisis local con SonarQube                      |
+| `npm audit --omit=dev` | Auditoría de dependencias de producción           |
+
+### Análisis estático y calidad del código
+
+El backend y el frontend utilizan ESLint con reglas de estilo
+adaptadas de Airbnb para TypeScript y Prettier para el formateo
+automático.
+
+Se dispone de una instancia local de SonarQube Community Build
+desplegada mediante Docker Compose, con PostgreSQL como sistema
+de persistencia.
+
+Cada aplicación se analiza de manera independiente, incorporando
+los informes de cobertura generados por Jest.
+
+Para configurar el entorno y ejecutar los análisis, consultar la
+[guía de SonarQube local](infra/sonarqube/README.md).
+
+### Integración continua
+
+El proyecto dispone de un workflow de GitHub Actions que se ejecuta
+automáticamente al abrir o actualizar una Pull Request hacia `main`
+y al incorporar cambios a dicha rama.
+
+Las comprobaciones del backend y del frontend se ejecutan de forma
+independiente mediante una matriz de ejecución.
+
+El pipeline incluye:
+
+- Instalación reproducible de dependencias mediante `npm ci`.
+- Análisis estático con ESLint.
+- Comprobación de formato con Prettier.
+- Compilación.
+- Pruebas unitarias con cobertura.
+- Pruebas de extremo a extremo.
+- Auditoría de dependencias de producción.
+- Publicación de los informes de cobertura como artefactos.
+
+Los informes de cobertura se conservan durante 14 días.
+
+Consultar el [workflow de integración continua](.github/workflows/ci.yml).
+
+### Estrategia de pruebas
+
+Las herramientas previstas para el proyecto son:
+
+| Tipo                                       | Herramienta               |
+| ------------------------------------------ | ------------------------- |
+| Análisis estático                          | ESLint y SonarQube        |
+| Formateo                                   | Prettier                  |
+| Pruebas unitarias                          | Jest                      |
+| Cobertura                                  | Jest y SonarQube          |
+| Pruebas de mutación                        | Stryker                   |
+| Pruebas del DOM                            | Jest DOM                  |
+| Pruebas de endpoints                       | Supertest y archivos REST |
+| Pruebas de extremo a extremo del navegador | Cypress                   |
+| Pruebas de rendimiento                     | JMeter                    |
+
+La estrategia contempla también pruebas de integración,
+regresión y pruebas metamórficas.
+
+Las pruebas que requieran persistencia deberán utilizar entornos
+y datos independientes de producción.
 
 ## Commits
 
@@ -216,13 +278,13 @@ docs: actualizar el README
 
 ## Equipo
 
-| Nombre                      | GitHub |
-|-----------------------------|--------|
+| Nombre                      | GitHub                                                         |
+| --------------------------- | -------------------------------------------------------------- |
 | Sergio Antón López          | [@SergioAntonLopezumu](https://github.com/SergioAntonLopezumu) |
-| Javier García Cutillas      | [@jgarciacutillas](https://github.com/jgarciacutillas) |
-| Javier Verdú Valera         | [@javierverduvalera](https://github.com/javierverduvalera) |
-| Felipe Hernández Cánovas    | [@felipehdzc](https://github.com/felipehdzc) |
-| Blanca María Lorca Córcoles | [@Shiroless](https://github.com/Shiroless) |
+| Javier García Cutillas      | [@jgarciacutillas](https://github.com/jgarciacutillas)         |
+| Javier Verdú Valera         | [@javierverduvalera](https://github.com/javierverduvalera)     |
+| Felipe Hernández Cánovas    | [@felipehdzc](https://github.com/felipehdzc)                   |
+| Blanca María Lorca Córcoles | [@Shiroless](https://github.com/Shiroless)                     |
 
 - **Tutor o tutora:** Francisco Javier Bermúdez Ruiz
 - [**Tablero de Jira**](https://gapjgarciacutillas.atlassian.net/jira/software/projects/E6/boards/35/backlog)
