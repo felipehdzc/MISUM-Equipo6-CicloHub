@@ -6,22 +6,27 @@
   "private": true,
   "license": "UNLICENSED",
   "scripts": {
-    "build": "nest build",
-    "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\" \"eslint.config.mjs\"",
-    "format:check": "prettier --check \"src/**/*.ts\" \"test/**/*.ts\" \"eslint.config.mjs\"",
+    "build": "nest build --all",
+    "format": "prettier --write \"apps/**/*.ts\" \"eslint.config.mjs\"",
+    "format:check": "prettier --check \"apps/**/*.ts\" \"eslint.config.mjs\"",
     "start": "nest start",
     "start:dev": "nest start --watch",
     "start:debug": "nest start --debug --watch",
-    "start:prod": "node dist/main",
-    "lint": "eslint src test --max-warnings=0",
-    "lint:fix": "eslint src test --fix",
+    "start:dev:pasarela": "nest start pasarela --watch",
+    "start:dev:usuarios": "nest start usuarios --watch",
+    "start:dev:prestamos": "nest start prestamos --watch",
+    "start:prod:pasarela": "node dist/apps/pasarela/main",
+    "start:prod:usuarios": "node dist/apps/usuarios/main",
+    "start:prod:prestamos": "node dist/apps/prestamos/main",
+    "lint": "eslint apps --max-warnings=0",
+    "lint:fix": "eslint apps --fix",
     "sonar": "npm run test:cov && node ../../infra/sonarqube/scan.mjs backend",
     "sonar:scan": "sonar-scanner-npm -Dsonar.qualitygate.wait=true",
     "test": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js",
     "test:watch": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --watch",
     "test:cov": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --coverage",
     "test:debug": "node --inspect-brk --experimental-vm-modules -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand",
-    "test:e2e": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --config ./test/jest-e2e.json"
+    "test:e2e": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --projects ./apps/pasarela/test/jest-e2e.json ./apps/usuarios/test/jest-e2e.json ./apps/prestamos/test/jest-e2e.json"
   },
   "dependencies": {
     "@nestjs/common": "^12.0.1",
@@ -35,6 +40,7 @@
     "@nestjs/cli": "^12.0.0",
     "@nestjs/schematics": "^12.0.0",
     "@nestjs/testing": "^12.0.1",
+    "@rspack/core": "^2.1.10",
     "@sonar/scan": "5.1.0",
     "@types/express": "^5.0.0",
     "@types/jest": "^30.0.0",
@@ -42,6 +48,7 @@
     "@types/supertest": "^7.0.0",
     "eslint": "10.17.0",
     "eslint-config-prettier": "10.2.0",
+    "fork-ts-checker-webpack-plugin": "^9.1.0",
     "globals": "17.15.0",
     "jest": "^30.0.0",
     "prettier": "^3.4.2",
@@ -51,7 +58,9 @@
     "ts-loader": "^9.5.2",
     "ts-node": "^10.9.2",
     "tsconfig-paths": "^4.2.0",
+    "tsconfig-paths-webpack-plugin": "^4.2.0",
     "typescript": "^6.0.2",
-    "typescript-eslint": "8.76.0"
+    "typescript-eslint": "8.76.0",
+    "webpack-node-externals": "^3.0.0"
   }
 }
