@@ -1,0 +1,50 @@
+name: ciclohub
+
+services:
+  mongodb-usuarios:
+    image: mongo:8.0
+    container_name: mongodb-usuarios
+    command: ['mongod', '--replSet', 'rs-usuarios', '--bind_ip_all']
+    ports:
+      - '127.0.0.1:27017:27017'
+    volumes:
+      - mongodb-usuarios-data:/data/db
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'mongosh',
+          '--quiet',
+          '--eval',
+          'try { rs.status() } catch (e) { rs.initiate({ _id: "rs-usuarios", members: [{ _id: 0, host: "mongodb-usuarios:27017" }] }) }',
+        ]
+      interval: 5s
+      timeout: 10s
+      retries: 5
+
+  mongodb-prestamos:
+    image: mongo:8.0
+    container_name: mongodb-prestamos
+    command: ['mongod', '--replSet', 'rs-prestamos', '--bind_ip_all']
+    ports:
+      - '127.0.0.1:27018:27017'
+    volumes:
+      - mongodb-prestamos-data:/data/db
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'mongosh',
+          '--quiet',
+          '--eval',
+          'try { rs.status() } catch (e) { rs.initiate({ _id: "rs-prestamos", members: [{ _id: 0, host: "mongodb-prestamos:27017" }] }) }',
+        ]
+      interval: 5s
+      timeout: 10s
+      retries: 5
+
+volumes:
+  mongodb-usuarios-data:
+    name: ciclohub-mongodb-usuarios-data
+  mongodb-prestamos-data:
+    name: ciclohub-mongodb-prestamos-data
