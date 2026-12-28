@@ -5,160 +5,139 @@ import tseslint from 'typescript-eslint';
 import eslintConfigPrettier from 'eslint-config-prettier/flat';
 import cypress from 'eslint-plugin-cypress';
 import jestDom from 'eslint-plugin-jest-dom';
+import imports from 'eslint-plugin-import-x';
 
-// Reglas adaptadas de la guía de estilo de Airbnb
+// Reglas adaptadas a Airbnb y CicloHub.
 const airbnbRules = {
-  // Variables y constantes
+  // 1. Variables y mutaciones
   'no-var': 'error',
   'prefer-const': 'error',
+  'no-shadow': 'error',
+  'no-use-before-define': ['error', { functions: false }],
+  'no-param-reassign': ['error', { props: true }],
 
-  // Comparaciones y expresiones
+  // 2. Condiciones y retornos
   eqeqeq: ['error', 'always'],
   'no-nested-ternary': 'error',
-  'no-else-return': 'error',
-  'no-plusplus': 'error',
+  'no-unneeded-ternary': 'error',
+  'no-else-return': ['error', { allowElseIf: false }],
+  'no-lonely-if': 'error',
+  'default-case-last': 'error',
+  'no-return-assign': ['error', 'always'],
 
-  // Objetos y funciones
+  // 3. Objetos, funciones y cadenas
   'object-shorthand': 'error',
-  'no-param-reassign': ['error', { props: true }],
+  'prefer-object-spread': 'error',
   'array-callback-return': 'error',
-
-  // Cadenas de texto
+  'prefer-arrow-callback': 'error',
+  'prefer-rest-params': 'error',
+  'prefer-spread': 'error',
   'prefer-template': 'error',
+  'default-param-last': 'error',
 
-  // Importaciones
-  'no-duplicate-imports': 'error',
-
-  // Buenas prácticas
+  // 4. Errores difíciles de ver en una revisión
   'no-eval': 'error',
+  'no-new-func': 'error',
+  'no-implied-eval': 'error',
   'no-new-wrappers': 'error',
+  'no-extend-native': 'error',
+  'no-self-compare': 'error',
+  'no-template-curly-in-string': 'error',
+  'no-promise-executor-return': 'error',
+
+  // 5. Legibilidad y mantenimiento
   'no-console': 'warn',
+  'no-duplicate-imports': ['error', { allowSeparateTypeImports: true }],
+  'no-plusplus': 'error',
+  'no-multi-assign': 'error',
+};
+
+// En TypeScript, sustituimos las comprobaciones que tienen una variante específica.
+const tsRules = {
+  ...airbnbRules,
+  'no-shadow': 'off',
+  '@typescript-eslint/no-shadow': 'error',
+  'no-use-before-define': 'off',
+  '@typescript-eslint/no-use-before-define': ['error', { functions: false }],
+  'default-param-last': 'off',
+  '@typescript-eslint/default-param-last': 'error',
+  'no-implied-eval': 'off',
+  '@typescript-eslint/no-implied-eval': 'error',
+  '@typescript-eslint/no-explicit-any': 'error',
+  '@typescript-eslint/no-floating-promises': ['error', { ignoreVoid: true }],
+  '@typescript-eslint/no-unused-vars': ['error', { args: 'all', argsIgnorePattern: '^_' }],
+};
+
+const tsFiles = ['src/**/*.ts', 'test/**/*.ts', 'cypress/**/*.ts'];
+const resolver = { typescript: { project: `${import.meta.dirname}/tsconfig.json` } };
+
+const moduleChecks = {
+  files: [...tsFiles, 'public/js/**/*.js', 'test/dom/**/*.js', 'cypress/**/*.js'],
+  plugins: { 'import-x': imports },
+  settings: {
+    'import-x/extensions': ['.js', '.ts', '.mjs', '.cjs', '.mts', '.cts'],
+    'import-x/parsers': { '@typescript-eslint/parser': ['.ts', '.mts', '.cts'] },
+    'import-x/resolver': resolver,
+  },
+  rules: {
+    'import-x/no-unresolved': 'error',
+    'import-x/no-self-import': 'error',
+    'import-x/no-cycle': ['error', { ignoreExternal: true }],
+  },
 };
 
 export default defineConfig(
-  // Archivos generados y dependencias
   {
     ignores: [
       'node_modules/**',
       'dist/**',
       'coverage/**',
       'reports/**',
+      '.scannerwork/**',
+      '.stryker-tmp/**',
       'cypress/screenshots/**',
       'cypress/videos/**',
       'cypress/downloads/**',
       'public/vendor/**',
     ],
   },
-
-  // TypeScript y NestJS
+  moduleChecks,
+  {
+    files: tsFiles,
+    extends: [js.configs.recommended, tseslint.configs.recommendedTypeChecked],
+    languageOptions: {
+      parserOptions: { projectService: true, tsconfigRootDir: import.meta.dirname },
+    },
+    rules: tsRules,
+  },
   {
     files: ['src/**/*.ts', 'test/**/*.ts'],
-
-    extends: [js.configs.recommended, tseslint.configs.recommendedTypeChecked],
-
-    languageOptions: {
-      globals: {
-        ...globals.node,
-      },
-
-      parserOptions: {
-        projectService: true,
-        tsconfigRootDir: import.meta.dirname,
-      },
-    },
-
-    rules: {
-      ...airbnbRules,
-
-      '@typescript-eslint/no-explicit-any': 'error',
-      '@typescript-eslint/no-floating-promises': 'error',
-
-      '@typescript-eslint/no-unused-vars': [
-        'error',
-        {
-          args: 'all',
-          argsIgnorePattern: '^_',
-        },
-      ],
-    },
+    ignores: ['test/dom/**'],
+    languageOptions: { globals: globals.node },
   },
-
-  // JavaScript del navegador
+  {
+    files: ['public/js/**/*.js', 'test/dom/**/*.js', 'cypress/**/*.js'],
+    extends: [js.configs.recommended],
+    rules: airbnbRules,
+  },
   {
     files: ['public/js/**/*.js'],
-
-    extends: [js.configs.recommended],
-
-    languageOptions: {
-      ecmaVersion: 'latest',
-      sourceType: 'module',
-
-      globals: {
-        ...globals.browser,
-      },
-    },
-
-    rules: {
-      ...airbnbRules,
-      'no-alert': 'warn',
-      'no-debugger': 'error',
-    },
+    languageOptions: { globals: globals.browser },
+    rules: { 'no-alert': 'warn' },
   },
-
-  // Pruebas unitarias y de integración
   {
-    files: ['src/**/*.spec.ts', 'test/**/*.spec.ts', 'test/**/*.e2e-spec.ts', 'test/**/*.test.ts'],
-
-    languageOptions: {
-      globals: {
-        ...globals.jest,
-      },
-    },
+    files: ['src/**/*.{spec,test}.ts', 'test/**/*.ts'],
+    languageOptions: { globals: globals.jest },
   },
-
-  // Pruebas del DOM
   {
     files: ['test/dom/**/*.{js,ts}'],
-
     extends: [jestDom.configs['flat/recommended']],
-
-    languageOptions: {
-      globals: {
-        ...globals.browser,
-        ...globals.jest,
-      },
-    },
+    languageOptions: { globals: { ...globals.browser, ...globals.jest } },
   },
-
-  // JavaScript de las pruebas del DOM
-  {
-    files: ['test/dom/**/*.js'],
-
-    extends: [js.configs.recommended],
-
-    rules: {
-      ...airbnbRules,
-    },
-  },
-
-  // Pruebas Cypress
   {
     files: ['cypress/**/*.{js,ts}'],
-
     extends: [cypress.configs.recommended],
-
-    rules: {
-      ...airbnbRules,
-    },
   },
-
-  // Soporte para Cypress con TypeScript
-  {
-    files: ['cypress/**/*.ts'],
-
-    extends: [tseslint.configs.recommended],
-  },
-
-  // Evitar conflictos de formato
+  // Debe ir al final para desactivar las reglas que entrarían en conflicto con Prettier.
   eslintConfigPrettier,
 );
