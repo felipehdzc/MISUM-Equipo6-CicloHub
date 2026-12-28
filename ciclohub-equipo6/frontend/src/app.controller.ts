@@ -1,9 +1,7 @@
-
 import { Controller, Get, Render } from '@nestjs/common';
 
 @Controller()
 export class AppController {
-
   @Get()
   @Render('home')
   getHome() {
@@ -12,5 +10,4 @@ export class AppController {
       message: 'Bienvenido a CicloHub',
     };
   }
-
 }

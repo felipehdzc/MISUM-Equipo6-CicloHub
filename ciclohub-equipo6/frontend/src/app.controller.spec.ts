@@ -19,6 +19,4 @@ describe('AppController', () => {
       expect(appController.getHome().title).toBe('CicloHub');
     });
   });
-
 });
-

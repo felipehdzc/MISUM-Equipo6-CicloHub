@@ -8,4 +8,4 @@ import { AuthController } from './auth/auth.controller';
   controllers: [AppController, AuthController],
   providers: [AppService],
 })
-export class AppModule { }
+export class AppModule {}
