@@ -1,0 +1,24 @@
+// Estilos generales de CicloHub
+
+
+$primary-color: #16a34a;
+$text-color: #1f2937;
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: $text-color;
+}
+
+.logo {
+    color: $primary-color;
+    font-weight: bold;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+::selection {
+    background-color: $primary-color;
+    color: white;
+}

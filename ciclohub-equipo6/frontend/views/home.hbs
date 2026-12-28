@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{title}} | CicloHub</title>
+
+    <link rel="stylesheet" href="/css/tailwind-output.css">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body class="min-h-screen flex flex-col bg-base-200">
+
+    {{> header}}
+
+    <main class="flex-1">
+
+        <section class="hero min-h-[65vh] bg-base-200 px-4">
+
+            <div class="hero-content flex-col lg:flex-row-reverse gap-10">
+
+                <div class="max-w-md">
+                    <div class="text-7xl text-center">🚲</div>
+                </div>
+
+                <article class="max-w-xl">
+
+                    <span class="badge badge-success badge-outline mb-4">
+                        Plataforma de transportistas
+                    </span>
+
+                    <h1 class="text-4xl md:text-5xl font-bold leading-tight">
+                        Ayúdanos a mantener las estaciones
+                        <span class="text-success">siempre disponibles.</span>
+                    </h1>
+
+                    <p class="py-6 text-base-content/70">
+                        Gestiona el transporte de bicicletas entre
+                        estaciones, consulta su disponibilidad y
+                        organiza tus traslados desde un único lugar.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-3">
+
+                        <a href="/auth/register" class="btn btn-success text-white">
+                            Crear cuenta
+                        </a>
+
+                        <a href="/auth/login" class="btn btn-outline btn-success">
+                            Iniciar sesión
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <section class="container mx-auto px-4 py-12">
+
+            <h2 class="text-2xl font-bold text-center mb-8">
+                ¿Qué podrás hacer?
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+                <article class="card bg-base-100 shadow-md">
+                    <div class="card-body">
+                        <div class="text-3xl">📍</div>
+                        <h3 class="card-title">Gestionar estaciones</h3>
+                        <p>
+                            Consulta estaciones y selecciona aquellas
+                            en las que quieres trabajar.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="card bg-base-100 shadow-md">
+                    <div class="card-body">
+                        <div class="text-3xl">🚲</div>
+                        <h3 class="card-title">Transportar bicicletas</h3>
+                        <p>
+                            Recoge bicicletas, llévalas en tránsito
+                            y deposítalas en otras estaciones.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="card bg-base-100 shadow-md">
+                    <div class="card-body">
+                        <div class="text-3xl">📊</div>
+                        <h3 class="card-title">Consultar estadísticas</h3>
+                        <p>
+                            Revisa tus traslados y genera informes
+                            de tu actividad.
+                        </p>
+                    </div>
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    {{> footer}}
+
+</body>
+
+</html>

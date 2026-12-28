@@ -40,3 +40,9 @@ public/vendor/
 cypress/screenshots/
 cypress/videos/
 cypress/downloads/
+
+# CSS generado automáticamente por Tailwind
+public/css/tailwind-output.css
+
+# Plantillas Handlebars
+views/**/*.hbs

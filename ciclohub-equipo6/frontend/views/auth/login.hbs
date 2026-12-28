@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar sesión | CicloHub</title>
+
+    <link rel="stylesheet" href="/css/tailwind-output.css">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body class="min-h-screen flex flex-col bg-base-200">
+
+    {{> header}}
+
+    <main class="flex-grow flex items-center justify-center px-4 py-10">
+        <section class="card bg-base-100 shadow-xl w-full max-w-md">
+            <div class="card-body">
+
+                <div class="text-center mb-4">
+                    <h1 class="text-3xl font-bold logo">Bienvenido de nuevo</h1>
+                    <p class="text-base-content/70 mt-2">
+                        Inicia sesión en tu cuenta de transportista.
+                    </p>
+                </div>
+
+                <form action="/auth/login" method="POST">
+
+                    <div class="form-control mb-4">
+                        <label class="label" for="email">
+                            <span class="label-text font-semibold">Correo electrónico</span>
+                        </label>
+
+                        <input type="email" id="email" name="email" placeholder="ejemplo@correo.com"
+                            class="input input-bordered w-full" autocomplete="email" required>
+                    </div>
+
+                    <div class="form-control mb-2">
+                        <label class="label" for="password">
+                            <span class="label-text font-semibold">Contraseña</span>
+                        </label>
+
+                        <input type="password" id="password" name="password" placeholder="Introduce tu contraseña"
+                            class="input input-bordered w-full" autocomplete="current-password" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-full mt-6">
+                        Iniciar sesión
+                    </button>
+
+                </form>
+
+                <div class="divider">¿Todavía no tienes cuenta?</div>
+
+                <a href="/auth/register" class="btn btn-outline w-full">
+                    Crear una cuenta
+                </a>
+
+            </div>
+        </section>
+    </main>
+
+    {{> footer}}
+
+</body>
+
+</html>
