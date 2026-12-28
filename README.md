@@ -206,9 +206,23 @@ del backend o del frontend.
 
 ### Análisis estático y calidad del código
 
-El backend y el frontend utilizan ESLint con reglas de estilo
-adaptadas de Airbnb para TypeScript y Prettier para el formateo
-automático.
+El backend y el frontend utilizan ESLint con una selección de reglas
+adaptadas de la guía de estilo de Airbnb para TypeScript y Prettier
+para el formateo automático del código.
+
+El análisis estático incluye comprobaciones de dependencias
+circulares, gestión de promesas y buenas prácticas de programación.
+
+En el backend se comprueba adicionalmente el cumplimiento de
+las restricciones de la arquitectura hexagonal y el aislamiento
+entre microservicios.
+
+En el frontend se incorporan reglas específicas para las pruebas
+con Cypress y Jest DOM.
+
+Para consultar las reglas seleccionadas, su justificación y las
+restricciones arquitectónicas, véase la
+[guía de análisis estático](docs/ccps/analisis-estatico.md).
 
 Se dispone de una instancia local de SonarQube Community Build
 desplegada mediante Docker Compose, con PostgreSQL como sistema

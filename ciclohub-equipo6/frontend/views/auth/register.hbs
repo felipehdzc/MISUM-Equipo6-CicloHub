@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Crear cuenta | CicloHub</title>
+
+    <link rel="stylesheet" href="/css/tailwind-output.css">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body class="min-h-screen flex flex-col bg-base-200">
+
+    {{> header}}
+
+    <main class="flex-grow flex items-center justify-center px-4 py-10">
+
+        <section class="card bg-base-100 shadow-xl w-full max-w-lg">
+            <div class="card-body">
+
+                <div class="text-center mb-4">
+                    <h1 class="text-3xl font-bold logo">Crear cuenta</h1>
+                    <p class="text-base-content/70 mt-2">
+                        Regístrate en CicloHub como transportista.
+                    </p>
+                </div>
+
+                <form action="/auth/register" method="POST">
+
+                    <div class="form-control mb-3">
+                        <label class="label" for="fullName">
+                            <span class="label-text font-semibold">Nombre completo</span>
+                        </label>
+
+                        <input type="text" id="fullName" name="fullName" placeholder="Introduce tu nombre completo"
+                            class="input input-bordered w-full" autocomplete="name" minlength="3" required>
+                    </div>
+
+                    <div class="form-control mb-3">
+                        <label class="label" for="email">
+                            <span class="label-text font-semibold">Correo electrónico</span>
+                        </label>
+
+                        <input type="email" id="email" name="email" placeholder="ejemplo@correo.com"
+                            class="input input-bordered w-full" autocomplete="email" required>
+                    </div>
+
+                    <div class="form-control mb-3">
+                        <label class="label" for="password">
+                            <span class="label-text font-semibold">Contraseña</span>
+                        </label>
+
+                        <input type="password" id="password" name="password" placeholder="Crea una contraseña"
+                            class="input input-bordered w-full" autocomplete="new-password" minlength="8" required>
+
+                        <label class="label">
+                            <span class="label-text-alt text-base-content/60">
+                                Mínimo 8 caracteres.
+                            </span>
+                        </label>
+                    </div>
+
+                    <div class="form-control mb-4">
+                        <label class="label" for="confirmPassword">
+                            <span class="label-text font-semibold">Confirmar contraseña</span>
+                        </label>
+
+                        <input type="password" id="confirmPassword" name="confirmPassword"
+                            placeholder="Repite tu contraseña" class="input input-bordered w-full"
+                            autocomplete="new-password" minlength="8" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-full">
+                        Crear cuenta
+                    </button>
+
+                </form>
+
+                <div class="divider">¿Ya tienes una cuenta?</div>
+
+                <a href="/auth/login" class="btn btn-outline w-full">
+                    Iniciar sesión
+                </a>
+
+            </div>
+        </section>
+
+    </main>
+
+    {{> footer}}
+
+</body>
+
+</html>
