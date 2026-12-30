@@ -39,6 +39,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
+          fetch-depth: 0 # Analiza todo el historial de commits para SonarQube
           persist-credentials: false
 
       - name: Setup Node.js
@@ -78,3 +79,17 @@ jobs:
           path: ciclohub-equipo6/${{ matrix.project }}/coverage/
           retention-days: 14
           if-no-files-found: warn
+
+      - name: SonarQube scan
+        # Los forks y Dependabot no reciben los secrets, así que ahí se omite Sonar.
+        if: >-
+          github.actor != 'dependabot[bot]' &&
+          (github.event_name != 'pull_request' ||
+          github.event.pull_request.head.repo.full_name == github.repository)
+        uses: SonarSource/sonarqube-scan-action@df8fcbf68e4d0aa897a60b23717c13dec6bfe079
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        with:
+          projectBaseDir: ciclohub-equipo6/${{ matrix.project }}
+          args: >
+            -Dsonar.qualitygate.wait=true
