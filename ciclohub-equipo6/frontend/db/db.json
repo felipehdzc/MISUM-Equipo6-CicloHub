@@ -1,0 +1,11 @@
+{
+  "transportistas": [
+    {
+      "fullName": "Pepe perez",
+      "email": "pepe@correo.es",
+      "password": "$2b$10$xsYf/q8iOB525DWXBI7DnO3yd0Ul.hp0MeuBut.b..UCzoSfeP/Xy",
+      "id": "ClFOmo9-gcA"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
