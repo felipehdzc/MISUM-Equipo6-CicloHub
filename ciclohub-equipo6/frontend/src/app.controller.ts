@@ -1,10 +1,9 @@
-import { Controller, Get, Render, Req } from '@nestjs/common';
-import type { Request } from 'express';
+import { Controller, Get, Render } from '@nestjs/common';
 @Controller()
 export class AppController {
   @Get()
   @Render('home')
-  getHome(@Req() req: Request) {
+  getHome() {
     return {
       title: 'CicloHub',
       message: 'Bienvenido a CicloHub',

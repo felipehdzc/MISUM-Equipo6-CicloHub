@@ -5,7 +5,7 @@ import { AuthService } from './auth.service';
 
 @Controller('auth')
 export class AuthController {
-  constructor(private readonly authService: AuthService) { }
+  constructor(private readonly authService: AuthService) {}
 
   // Mostrar formulario de login
   @Get('login')
@@ -65,19 +65,14 @@ export class AuthController {
     @Res() res: Response,
   ) {
     try {
-      const transportista = await this.authService.login(
-        body.email,
-        body.password,
-      );
+      const transportista = await this.authService.login(body.email, body.password);
 
-      req.session.transportistaId = transportista.id;
+      const session = req.session;
+      session.transportistaId = transportista.id;
 
       return res.redirect('/');
     } catch (error: unknown) {
-      const message =
-        error instanceof Error
-          ? error.message
-          : 'No se ha podido iniciar sesión.';
+      const message = error instanceof Error ? error.message : 'No se ha podido iniciar sesión.';
 
       return res.status(401).render('auth/login', {
         error: message,
@@ -85,12 +80,8 @@ export class AuthController {
     }
   }
 
-
   @Post('logout')
-  logout(
-    @Req() req: Request,
-    @Res() res: Response,
-  ) {
+  logout(@Req() req: Request, @Res() res: Response) {
     req.session.destroy((error) => {
       if (error) {
         return res.status(500).send('No se ha podido cerrar la sesión.');
