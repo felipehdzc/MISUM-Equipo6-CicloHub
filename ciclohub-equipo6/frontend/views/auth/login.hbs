@@ -24,6 +24,17 @@
                         Inicia sesión en tu cuenta de transportista.
                     </p>
                 </div>
+                {{#if error}}
+                <div class="alert alert-error mb-4" role="alert">
+                    <span>{{error}}</span>
+                </div>
+                {{/if}}
+
+                {{#if registered}}
+                <div class="alert alert-success mb-4" role="alert">
+                    <span>¡Registro completado! Ya puedes iniciar sesión.</span>
+                </div>
+                {{/if}}
 
                 <form action="/auth/login" method="POST">
 

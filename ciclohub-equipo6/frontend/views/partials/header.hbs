@@ -12,13 +12,28 @@
         <!-- Menú para escritorio -->
         <nav class="hidden md:flex">
             <ul class="menu menu-horizontal px-1 gap-2">
-                <li><a href="/">Inicio</a></li>
-                <li><a href="/auth/login">Iniciar sesión</a></li>
+
+                {{#if loggedIn}}
                 <li>
-                    <a href="/auth/register" class="btn btn-success text-white">
+                    <form action="/auth/logout" method="POST">
+                        <button type="submit" class="btn btn-error btn-sm">
+                            Cerrar sesión
+                        </button>
+                    </form>
+                </li>
+                {{else}}
+                <li>
+                    <a href="/auth/login" class="btn btn-ghost">
+                        Iniciar sesión
+                    </a>
+                </li>
+                <li>
+                    <a href="/auth/register" class="btn btn-primary">
                         Registrarse
                     </a>
                 </li>
+                {{/if}}
+
             </ul>
         </nav>
 
@@ -29,9 +44,22 @@
             </button>
 
             <ul tabindex="0" class="menu dropdown-content bg-base-100 rounded-box z-10 mt-3 w-52 p-2 shadow">
+
                 <li><a href="/">Inicio</a></li>
+
+                {{#if loggedIn}}
+                <li>
+                    <form action="/auth/logout" method="POST">
+                        <button type="submit" class="w-full text-left">
+                            Cerrar sesión
+                        </button>
+                    </form>
+                </li>
+                {{else}}
                 <li><a href="/auth/login">Iniciar sesión</a></li>
                 <li><a href="/auth/register">Registrarse</a></li>
+                {{/if}}
+
             </ul>
         </div>
 
